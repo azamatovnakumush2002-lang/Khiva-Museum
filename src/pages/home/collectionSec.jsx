@@ -29,13 +29,13 @@ const CollectionSection = () => {
     const currentLanguage = i18n.language;
     return (
         <>
-            <section className='bg-lightBG dark:bg-lightGR '>
+            <section className='bg-lightGR '>
                 <div className='mx-auto max-w-300 py-10 px-5'>
                     <div className='items-center text-center'>
-                        <h1 className='font-semibold text-3xl sm:text-5xl text-hLight dark:text-text'>
+                        <h1 className='font-semibold text-3xl sm:text-5xl text-text'>
                             {t("collection.title")}
                         </h1>
-                        <p className='text-sm sm:text-base text-hLight dark:text-[#d7bf93] py-4 sm:py-7'>
+                        <p className='text-sm sm:text-base text-[#d7bf93] py-4 sm:py-7'>
                             {t("collection.text")}
                         </p>
                     </div>
@@ -56,10 +56,10 @@ const CollectionSection = () => {
                                         />
                                     </div>
                                     <div className='md:col-span-2 text-center md:text-left'>
-                                        <h1 className='font-bold text-2xl sm:text-4xl text-hLight dark:text-text'>
+                                        <h1 className='font-bold text-2xl sm:text-4xl text-text'>
                                             {collection.title[currentLanguage]}
                                         </h1>
-                                        <p className='font-medium text-sm sm:text-base text-hLight dark:text-[#d7bf93] py-4 border-b border-hLight dark:border-[#d7bf93]'>
+                                        <p className='font-medium text-sm sm:text-base text-[#d7bf93] py-4 border-b border-[#d7bf93]'>
                                             {
                                                 collection.description[
                                                     currentLanguage
@@ -68,9 +68,9 @@ const CollectionSection = () => {
                                         </p>
                                         <Link
                                             to={""}
-                                            className='mx-auto md:mx-0 max-w-40 flex gap-1 items-center justify-center  py-1 px-3 border border-dashed hover:border-double border-hLight dark:border-[#d7bf93] rounded-full mt-5 transition-all duration-300 '
+                                            className='mx-auto md:mx-0 max-w-40 flex gap-1 items-center justify-center  py-1 px-3 border border-dashed hover:border-double border-[#d7bf93] rounded-full mt-5 transition-all duration-300 '
                                         >
-                                            <span className='font-semibold text-hLight dark:text-[#d7bf93]'>
+                                            <span className='font-semibold text-[#d7bf93]'>
                                                 {t("buttons.details")}
                                             </span>
                                             {Icons.right}

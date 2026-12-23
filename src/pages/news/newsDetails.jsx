@@ -36,18 +36,12 @@ const NewsDetailsPage = () => {
     }, [id]);
 
     if (loading) {
-        return (
-            <p className='text-center py-20 text-hLight dark:text-text'>
-                Yuklanmoqda...
-            </p>
-        );
+        return <p className='text-center py-20 text-text'>Yuklanmoqda...</p>;
     }
 
     if (!newsItem) {
         return (
-            <p className='text-center py-20 text-hLight dark:text-text'>
-                Yangilik topilmadi.
-            </p>
+            <p className='text-center py-20 text-text'>Yangilik topilmadi.</p>
         );
     }
 
@@ -71,20 +65,20 @@ const NewsDetailsPage = () => {
                         <div className='flex items-center justify-between px-5 mt-1'>
                             <div className='flex items-center gap-1.5'>
                                 {Icons.day}
-                                <span className='text-base text-hLight dark:text-[#d7bf93]'>
+                                <span className='text-base text-[#d7bf93]'>
                                     {newsItem.createdAt?.slice(0, 10)}
                                 </span>
                             </div>
                             <div className='flex items-center gap-1.5'>
                                 {Icons.view}
-                                <span className='text-base text-hLight dark:text-[#d7bf93]'>
+                                <span className='text-base text-[#d7bf93]'>
                                     {newsItem.views}
                                 </span>
                             </div>
                         </div>
                     </div>
 
-                    <h1 className='text-center text-2xl sm:text-4xl font-semibold text-hLight dark:text-text my-4'>
+                    <h1 className='text-center text-2xl sm:text-4xl font-semibold text-text my-4'>
                         {newsItem.title?.[currentLanguage]}
                     </h1>
                     <div className='justify-center flex items-center gap-3 my-5'>
@@ -92,7 +86,7 @@ const NewsDetailsPage = () => {
                         <span className='h-3 w-3 rotate-45 border border-[#d7bf93]' />
                         <span className='h-px w-30 sm:w-50 bg-[#d7bf93]/70 ' />
                     </div>
-                    <h1 className='text-center text-3xl text-hLight dark:text-text'>
+                    <h1 className='text-center text-3xl text-text'>
                         {cleanText}
                     </h1>
                 </div>

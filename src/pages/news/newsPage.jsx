@@ -50,7 +50,7 @@ const NewsPage = () => {
                                         <div className='flex justify-between items-center py-2'>
                                             <div className='flex items-center gap-1'>
                                                 {Icons.day}
-                                                <p className='dark:text-[#d7bf93] text-[10px] text-hLight'>
+                                                <p className='text-[#d7bf93] text-[10px]'>
                                                     {item.createdAt.slice(
                                                         0,
                                                         10,
@@ -59,12 +59,12 @@ const NewsPage = () => {
                                             </div>
                                             <div className='flex items-center gap-1'>
                                                 {Icons.view}
-                                                <p className='dark:text-[#d7bf93] text-[10px] text-hLight'>
+                                                <p className='text-[#d7bf93] text-[10px]'>
                                                     {item.views}
                                                 </p>
                                             </div>
                                         </div>
-                                        <p className='leading-[120%] text-sm md:text-base text-hLight dark:text-text pb-4 uppercase line-clamp-1'>
+                                        <p className='leading-[120%] text-sm md:text-base text-text pb-4 uppercase line-clamp-1'>
                                             {item.title[currentLanguage]}
                                         </p>
 

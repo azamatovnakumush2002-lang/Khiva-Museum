@@ -31,14 +31,14 @@ const NewsSection = () => {
             <section className='bg-lightGR '>
                 <div className='mx-auto max-w-300 py-10 px-5'>
                     <div className='flex justify-between items-center'>
-                        <h1 className='font-semibold text-3xl sm:text-5xl text-hLight dark:text-text uppercase'>
+                        <h1 className='font-semibold text-3xl sm:text-4xl text-text uppercase'>
                             {t("header.news")}
                         </h1>
                         <Link
-                            to={""}
-                            className='max-w-40 flex gap-1 items-center justify-center  py-1 sm:py-2 px-3 sm:px-5 border border-dashed hover:border-double border-hLight dark:border-[#d7bf93] rounded transition-all duration-300 '
+                            to={"/news"}
+                            className='flex gap-1 rounded-full items-center py-2 px-8 border hover:border-dashed border-double border-[#d7bf93] transition duration-500'
                         >
-                            <span className='sm:font-semibold text-sm text-hLight dark:text-[#d7bf93]'>
+                            <span className='sm:font-semibold text-sm sm:text-base text-[#d7bf93]'>
                                 {t("buttons.details")}
                             </span>
                             {Icons.right}
@@ -62,7 +62,7 @@ const NewsSection = () => {
                                         <div className='flex justify-between items-center py-2'>
                                             <div className='flex items-center gap-1'>
                                                 {Icons.day}
-                                                <p className='dark:text-[#d7bf93] text-[10px] text-hLight'>
+                                                <p className='text-[#d7bf93] text-[10px]'>
                                                     {item.createdAt.slice(
                                                         0,
                                                         10,
@@ -71,12 +71,12 @@ const NewsSection = () => {
                                             </div>
                                             <div className='flex items-center gap-1'>
                                                 {Icons.view}
-                                                <p className='dark:text-[#d7bf93] text-[10px] text-hLight'>
+                                                <p className='text-[#d7bf93] text-[10px]'>
                                                     {item.views}
                                                 </p>
                                             </div>
                                         </div>
-                                        <p className='leading-[120%] text-sm md:text-base text-hLight dark:text-text pb-4 uppercase line-clamp-1'>
+                                        <p className='leading-[120%] text-sm md:text-base text-text pb-4 uppercase line-clamp-1'>
                                             {item.title[currentLanguage]}
                                         </p>
 

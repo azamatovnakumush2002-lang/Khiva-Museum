@@ -4,7 +4,7 @@ const Icons = {
             xmlns='http://www.w3.org/2000/svg'
             width='28'
             height='20'
-            className='fill-hLight dark:fill-[#f5d275]'
+            className='fill-[#f5d275]'
             viewBox='0 0 62 40'
         >
             <path d='M53.4 5.5h-44c-2.1 0-3.7 1.7-3.7 3.7v22.6c0 2.1 1.7 3.7 3.7 3.7h13.4c1.1 0 2.1-.6 2.5-1.6l3-7.5c1.2-2.6 4.9-2.5 6 .1l2.6 7.3c.4 1 1.4 1.7 2.5 1.7h13.9c2.1 0 3.7-1.7 3.7-3.7V9.3c.2-2.1-1.5-3.8-3.6-3.8zM20.4 27c-3.2 0-5.7-2.6-5.7-5.7s2.6-5.7 5.7-5.7 5.7 2.6 5.7 5.7-2.5 5.7-5.7 5.7zm22 0c-3.2 0-5.7-2.6-5.7-5.7s2.6-5.7 5.7-5.7 5.7 2.6 5.7 5.7-2.5 5.7-5.7 5.7z'></path>
@@ -16,7 +16,7 @@ const Icons = {
             width='24'
             height='24'
             viewBox='0 0 24 24'
-            className='fill-hLight dark:fill-[#f5d275]'
+            className='fill-[#f5d275]'
         >
             <path d='M0 0h24v24H0z' fill='none' />
             <path
@@ -31,7 +31,7 @@ const Icons = {
             width='24'
             height='17'
             viewBox='0 0 24 24'
-            className='fill-hLight dark:fill-[#f5d275]'
+            className='fill-[#f5d275]'
         >
             <path d='M0 0h24v24H0z' fill='none' />
             <path
@@ -48,7 +48,7 @@ const Icons = {
             width='20'
             height='20'
             viewBox='0 0 20 20'
-            className='fill-hLight dark:fill-[#f5d275]'
+            className='fill-[#f5d275]'
         >
             <path d='M0 0h20v20H0z' fill='none' />
             <path
@@ -63,7 +63,7 @@ const Icons = {
             width='24'
             height='22'
             viewBox='0 0 24 24'
-            className='fill-hLight dark:fill-[#f5d275]'
+            className='fill-[#f5d275]'
         >
             <path d='M0 0h24v24H0z' fill='none' />
             <path
@@ -78,7 +78,7 @@ const Icons = {
             width='20'
             height='20'
             viewBox='0 0 32 32'
-            className='fill-hLight dark:fill-[#f5d275]'
+            className='fill-[#f5d275]'
         >
             <path d='M0 0h32v32H0z' fill='none' />
             <path
@@ -93,7 +93,7 @@ const Icons = {
             width='20'
             height='20'
             viewBox='0 0 1024 1024'
-            className='fill-hLight dark:fill-[#f5d275]'
+            className='fill-[#f5d275]'
         >
             <path d='M0 0h1024v1024H0z' fill='none' />
             <path
@@ -108,7 +108,7 @@ const Icons = {
             width='24'
             height='24'
             viewBox='0 0 1024 1024'
-            className='fill-hLight dark:fill-[#f5d275]'
+            className='fill-[#f5d275]'
         >
             <path d='M0 0h1024v1024H0z' fill='none' />
             <path
@@ -324,7 +324,7 @@ const Icons = {
             width='24'
             height='24'
             viewBox='0 0 24 24'
-            className='fill-hLight dark:fill-[#f5d275]'
+            className='fill-[#f5d275]'
         >
             <path d='M0 0h24v24H0z' fill='none' />
             <path
@@ -370,7 +370,7 @@ const Icons = {
             width='24'
             height='20'
             viewBox='0 0 24 24'
-            className='fill-hLight dark:fill-[#f5d275]'
+            className='fill-[#f5d275]'
         >
             <path d='M0 0h24v24H0z' fill='none' />
             <path
@@ -385,7 +385,7 @@ const Icons = {
             width='20'
             height='18'
             viewBox='0 0 512 512'
-            className='fill-hLight dark:fill-[#f5d275]'
+            className='fill-[#f5d275]'
         >
             <path d='M0 0h512v512H0z' fill='none' />
             <path
@@ -436,7 +436,7 @@ const Icons = {
             width='16'
             height='16'
             viewBox='0 0 1024 1024'
-            className='fill-hLight dark:fill-[#f5d275]'
+            className='fill-[#f5d275]'
         >
             <path d='M0 0h1024v1024H0z' fill='none' />
             <path
@@ -451,7 +451,7 @@ const Icons = {
             width='16'
             height='16'
             viewBox='0 0 16 16'
-            className='fill-hLight dark:fill-[#f5d275]'
+            className='fill-[#f5d275]'
         >
             <path d='M0 0h16v16H0z' fill='none' />
             <path
@@ -466,7 +466,7 @@ const Icons = {
             width='32'
             height='32'
             viewBox='0 0 16 16'
-            className='fill-hLight dark:fill-[#f5d275]'
+            className='fill-[#f5d275]'
         >
             <path d='M0 0h16v16H0z' fill='none' />
             <path

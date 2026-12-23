@@ -36,18 +36,12 @@ const CollectionDetailsPage = () => {
     }, [id]);
 
     if (loading) {
-        return (
-            <p className='text-center py-20 text-hLight dark:text-text'>
-                Yuklanmoqda...
-            </p>
-        );
+        return <p className='text-center py-20 text-text'>Yuklanmoqda...</p>;
     }
 
     if (!collectionItem) {
         return (
-            <p className='text-center py-20 text-hLight dark:text-text'>
-                Kolleksiya topilmadi.
-            </p>
+            <p className='text-center py-20 text-text'>Kolleksiya topilmadi.</p>
         );
     }
 
@@ -72,13 +66,13 @@ const CollectionDetailsPage = () => {
                         )}
                         <div className='flex items-center gap-1.5 pl-5'>
                             {Icons.day}
-                            <span className='text-base text-hLight dark:text-[#d7bf93]'>
+                            <span className='text-base text-[#d7bf93]'>
                                 {collectionItem.createdAt?.slice(0, 10)}
                             </span>
                         </div>
                     </div>
 
-                    <h1 className='text-center text-3xl sm:text-4xl font-semibold text-hLight dark:text-text mb-4'>
+                    <h1 className='text-center text-3xl sm:text-4xl font-semibold text-text mb-4'>
                         {collectionItem.title?.[currentLanguage]}
                     </h1>
                     <div className='justify-center flex items-center gap-3 my-5'>
@@ -86,7 +80,7 @@ const CollectionDetailsPage = () => {
                         <span className='h-3 w-3 rotate-45 border border-[#d7bf93]' />
                         <span className='h-px w-30 sm:w-50 bg-[#d7bf93]/70 ' />
                     </div>
-                    <h1 className='text-center text-2xl sm:text-3xl font-medium text-hLight dark:text-text mb-4'>
+                    <h1 className='text-center text-2xl sm:text-3xl font-medium text-text mb-4'>
                         {cleanText}
                     </h1>
                 </div>

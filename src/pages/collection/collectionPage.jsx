@@ -55,7 +55,7 @@ const CollectionPage = () => {
                 <Breadcrumb />
 
                 {loading ? (
-                    <p className='text-center py-12 text-hLight dark:text-text'>
+                    <p className='text-center py-12 text-text'>
                         Yuklanmoqda...
                     </p>
                 ) : (
@@ -88,17 +88,17 @@ const CollectionPage = () => {
                                     </div>
 
                                     <div className='lg:col-span-2 text-center lg:text-left'>
-                                        <h1 className='font-bold text-2xl sm:text-4xl text-hLight dark:text-text'>
+                                        <h1 className='font-bold text-2xl sm:text-4xl text-text'>
                                             {title}
                                         </h1>
-                                        <p className='font-medium text-sm sm:text-base text-hLight dark:text-[#d7bf93] py-4 sm:py-7 border-b border-hLight dark:border-[#d7bf93]'>
+                                        <p className='font-medium text-sm sm:text-base text-[#d7bf93] py-4 sm:py-7 border-b border-[#d7bf93]'>
                                             {description}
                                         </p>
                                         <Link
                                             to={`/collection/${collection.id}`}
-                                            className='mx-auto lg:mx-0 max-w-40 flex gap-1 items-center justify-center py-2 px-5 border border-dashed hover:border-double border-hLight dark:border-[#d7bf93] rounded mt-10 transition-all duration-300'
+                                            className='mx-auto lg:mx-0 max-w-40 flex gap-1 items-center justify-center py-2 px-5 border border-dashed hover:border-double border-[#d7bf93] rounded mt-10 transition-all duration-300'
                                         >
-                                            <span className='font-semibold text-hLight dark:text-[#d7bf93]'>
+                                            <span className='font-semibold text-[#d7bf93]'>
                                                 {t("buttons.details")}
                                             </span>
                                             {Icons.right}

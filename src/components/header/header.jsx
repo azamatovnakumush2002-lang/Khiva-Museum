@@ -29,7 +29,7 @@ const Header = () => {
         };
     }, []);
     return (
-        <header className='relative bg-[#f8daa2] dark:bg-primary'>
+        <header className='relative bg-primary'>
             <section className='mx-auto flex max-w-300 items-center justify-between gap-4 px-5'>
                 <div className='items-center gap-5 flex'>
                     <Link to='/' className=''>
@@ -38,9 +38,9 @@ const Header = () => {
                             className='h-16 w-16 object-cover'
                         />
                     </Link>
-                    <div className='hidden lg:flex h-12 w-px bg-hLight dark:bg-text/70'></div>
+                    <div className='hidden lg:flex h-12 w-px bg-text/70'></div>
                     <Link
-                        className='hidden group  lg:flex items-center gap-2 text-sm text-hLight  dark:text-[#e8c77e] transition duration-300 hover:text-[#432a03] dark:hover:text-white'
+                        className='hidden group  lg:flex items-center gap-2 text-sm text-[#e8c77e] transition duration-300 hover:text-white'
                         to='https://khiva360.nazzar.uz/'
                         target='_blank'
                         rel='noreferrer'
@@ -52,7 +52,7 @@ const Header = () => {
                     </Link>
                     <Link
                         to=''
-                        className='hidden lg:flex border-l border-hLight dark:border-text pl-5 text-sm text-hLight  dark:text-[#e8c77e] transition duration-300 hover:text-[#432a03] dark:hover:text-white'
+                        className='hidden lg:flex border-l border-text pl-5 text-sm text-[#e8c77e] transition duration-300 hover:text-white'
                     >
                         {t("header.museumShop")}
                     </Link>
@@ -83,7 +83,7 @@ const Header = () => {
                     </div>
                     <Link
                         to='tel:+998556046343'
-                        className='hidden lg:flex items-center gap-2 rounded-full border border-hLight dark:border-text/70 bg-[#f5e9ce]/10 px-3 py-1 transition duration-300 dark:hover:border-[#e8c77e] hover:bg-text/20 text-sm text-hLight dark:text-text'
+                        className='hidden lg:flex items-center gap-2 rounded-full border border-text/70 bg-[#f5e9ce]/10 px-3 py-1 transition duration-300  hover:border-[#e8c77e] hover:bg-text/20 text-sm text-text'
                     >
                         <span className='text-[#e8c77e]'>{Icons.phone}</span>
                         <p>+998 55 604 63 43</p>
@@ -100,16 +100,16 @@ const Header = () => {
                 </div>
             </section>
 
-            <div className='flex items-center justify-center gap-3 pb-1 text-base font-semibold border-b-2 border-hLight dark:border-text dark:text-[#e8c77e] text-hLight'>
-                <span className='h-0.5 w-8 bg-hLight dark:bg-text' />
+            <div className='flex items-center justify-center gap-3 pb-1 text-base font-semibold border-b-2 border-text text-[#e8c77e] '>
+                <span className='h-0.5 w-8 bg-text' />
                 <span>Khiva</span>
-                <span className='h-0.5 w-8 bg-hLight dark:bg-text' />
+                <span className='h-0.5 w-8 bg-text' />
             </div>
             <section
                 className={`hidden lg:block z-50 transition-all duration-300
         ${
             scrolled
-                ? "fixed top-0 left-0 w-full bg-[#f8daa2] shadow-xl dark:bg-primary"
+                ? "fixed top-0 left-0 w-full shadow-xl bg-primary"
                 : "relative shadow-xl"
         }`}
             >
@@ -137,21 +137,21 @@ const Header = () => {
                                 </span>
                             </button>
                             {aboutOpen && (
-                                <div className='absolute -left-5 top-10 z-50 w-42 overflow-hidden rounded-xl border border-hLight dark:border-text/70 shadow-xl bg-white dark:bg-primary'>
+                                <div className='absolute -left-5 top-10 z-50 w-42 overflow-hidden rounded-xl border border-text/70 shadow-xl bg-primary'>
                                     <Link
                                         to={"/about-museum"}
                                         onClick={() => setAboutOpen(false)}
-                                        className='block px-3 py-2 text-center text-sm text-hLight dark:text-text hover:bg-text/10'
+                                        className='block px-3 py-2 text-center text-sm text-text hover:bg-text/10'
                                     >
                                         {t("header.aboutMuseum")}
                                     </Link>
 
-                                    <div className='border-t border-hLight dark:border-text/70' />
+                                    <div className='border-t border-text/70' />
 
                                     <Link
                                         to='/employees'
                                         onClick={() => setAboutOpen(false)}
-                                        className='block px-3 py-2 text-center text-sm text-hLight dark:text-text hover:bg-text/10'
+                                        className='block px-3 py-2 text-center text-sm text-text hover:bg-text/10'
                                     >
                                         {t("header.employees")}
                                     </Link>
@@ -182,19 +182,19 @@ const Header = () => {
                                 </span>
                             </button>
                             {newsOpen && (
-                                <div className='absolute -left-5 top-10 z-50 w-40 overflow-hidden rounded-xl border border-hLight dark:border-text/70 bg-white shadow-xl dark:bg-primary'>
+                                <div className='absolute -left-5 top-10 z-50 w-40 overflow-hidden rounded-xl border border-text/70 shadow-xl bg-primary'>
                                     <Link
                                         to='/news'
                                         onClick={() => setNewsOpen(false)}
-                                        className='block px-3 py-2 text-center text-sm text-hLight dark:text-text hover:bg-text/10 lowercase'
+                                        className='block px-3 py-2 text-center text-sm text-text hover:bg-text/10 lowercase'
                                     >
                                         {t("header.news")}
                                     </Link>
-                                    <div className='border-t border-hLight dark:border-text/70' />
+                                    <div className='border-t border-text/70' />
                                     <Link
                                         to='/announcement'
                                         onClick={() => setNewsOpen(false)}
-                                        className='block px-3 py-2 text-center text-sm text-hLight dark:text-text hover:bg-text/10'
+                                        className='block px-3 py-2 text-center text-sm text-text hover:bg-text/10'
                                     >
                                         {t("header.announcements")}
                                     </Link>
@@ -209,7 +209,7 @@ const Header = () => {
                     <div className='flex gap-1'>
                         <TicketButton />
                         <AdminButton />
-                        <DarkLigthButton />
+                        {/* <DarkLigthButton /> */}
                     </div>
                 </div>
             </section>

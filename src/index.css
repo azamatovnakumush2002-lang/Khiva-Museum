@@ -9,13 +9,41 @@
     --color-text: #b99552;
 }
 
+@keyframes kenBurns {
+    0% {
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+
+    100% {
+        transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+    }
+}
+
+@keyframes kenBurnsAlt {
+    0% {
+        transform: scale(1.12) translate3d(1.5%, 0.8%, 0);
+    }
+
+    100% {
+        transform: scale(1) translate3d(-1%, -0.5%, 0);
+    }
+}
+
+.animate-ken-burns {
+    animation: kenBurns 7.5s ease-out both;
+}
+
+.animate-ken-burns-alt {
+    animation: kenBurnsAlt 7.5s ease-out both;
+}
+
 .nav-link {
-    @apply relative inline-block text-sm font-semibold text-hLight dark:text-[#e8c77e] transition-colors duration-300 dark:hover:text-white;
+    @apply relative inline-block text-sm font-semibold text-[#e8c77e] transition-colors duration-300 hover:text-white;
 }
 
 .nav-link::after {
     content: "";
-    @apply absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-hLight dark:bg-[#e8c77e] transition-transform duration-300 ease-out;
+    @apply absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-[#e8c77e] transition-transform duration-300 ease-out;
 }
 
 .nav-link:hover::after {
@@ -23,12 +51,12 @@
 }
 
 .nav-button {
-    @apply relative inline-flex items-center text-sm font-semibold text-hLight dark:text-[#e8c77e] transition-colors duration-300 dark:hover:text-white;
+    @apply relative inline-flex items-center text-sm font-semibold text-[#e8c77e] transition-colors duration-300 hover:text-white;
 }
 
 .nav-button::after {
     content: "";
-    @apply absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-hLight dark:bg-[#e8c77e] transition-transform duration-300 ease-out;
+    @apply absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-[#e8c77e] transition-transform duration-300 ease-out;
 }
 
 .nav-button:hover::after {
