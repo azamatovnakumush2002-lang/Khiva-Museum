@@ -1,13 +1,15 @@
+import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
+import { EffectFade } from "swiper/modules";
 import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
+import "swiper/css/effect-fade";
 import Icons from "../../components/icons/Icons";
 import { useTranslation } from "react-i18next";
 
 const Hero = () => {
     const { t } = useTranslation();
+    const [swiperInstance, setSwiperInstance] = useState(null);
+    const [activeIndex, setActiveIndex] = useState(0);
     const slides = [
         {
             image: "/home/xiva-3.jpg",
@@ -22,74 +24,98 @@ const Hero = () => {
             title: t("home.hero.title3"),
         },
     ];
+    const handlePrev = () => {
+        if (!swiperInstance) return;
+        swiperInstance.slidePrev();
+    };
+    const handleNext = () => {
+        if (!swiperInstance) return;
+        swiperInstance.slideNext();
+    };
     return (
-        <div className='bg-lightBG dark:bg-lightGR mx-auto py-5 px-5'>
-            <Swiper
-                modules={[Navigation, Pagination]}
-                effect='fade'
-                fadeEffect={{
-                    crossFade: true,
-                }}
-                speed={10}
-                slidesPerView={1}
-                navigation={{
-                    prevEl: ".museum-prev",
-                    nextEl: ".museum-next",
-                }}
-                pagination={{
-                    el: ".museum-pagination",
-                    clickable: true,
-                }}
-                loop={true}
-                className='museum-swiper mx-auto max-w-300 h-80 md:h-130 rounded-2xl'
-            >
-                {slides.map((slide) => (
-                    <SwiperSlide
-                        key={slide.image}
-                        className='bg-cover bg-center bg-no-repeat'
-                        style={{
-                            backgroundImage: `url("${slide.image}")`,
-                        }}
-                    >
-                        <div className='relative min-h-full w-full'>
-                            <div className='absolute inset-0 bg-black/40' />
-                            <div className='absolute flex flex-col justify-center text-white bottom-5 left-5 sm:bottom-10 sm:left-10 right-10'>
-                                <h1 className='font-medium text-2xl md:text-3xl lg:text-[40px] uppercase'>
-                                    {slide.title}
-                                </h1>
-                                <div className='mt-2 flex items-center gap-2'>
-                                    <div className='h-0.5 w-10 rounded-full bg-white'></div>
-
-                                    {Icons.location}
-                                    <p className='text-base :text-lg'>
-                                        {t("home.hero.location")}
-                                    </p>
+        <div className='bg-lightBG dark:bg-lightGR mx-auto py-6 px-4 sm:px-6'>
+            <div className='relative mx-auto max-w-300 rounded-3xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-primary/60 p-3 sm:p-5 shadow-lg backdrop-blur-sm'>
+                <Swiper
+                    modules={[EffectFade]}
+                    effect='fade'
+                    fadeEffect={{ crossFade: true }}
+                    speed={550}
+                    slidesPerView={1}
+                    loop={slides.length > 1}
+                    onSwiper={setSwiperInstance}
+                    onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
+                    className='museum-swiper'
+                >
+                    {slides.map((slide, idx) => (
+                        <SwiperSlide key={slide.image}>
+                            <div className='grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch'>
+                                <div className='md:col-span-5 px-2  pt-4 pb-2 lg:pb-24 flex flex-col justify-between'>
+                                    <div>
+                                        <span className='inline-block rounded-full bg-[#C5A66B]/15  px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#9E7E3E] dark:text-[#D6B16D]'>
+                                            0{idx + 1} / 0{slides.length}
+                                        </span>
+                                        <h1 className='mt-4 font-semibold text-2xl lg:text-3xl uppercase text-hLight dark:text-white'>
+                                            {slide.title}
+                                        </h1>
+                                        <div className='mt-4 flex items-center gap-2.5 text-sm sm:text-base text-gray-600 dark:text-gray-300'>
+                                            <span className='h-0.5 w-8 rounded-full bg-[#C5A66B]' />
+                                            {Icons.location}
+                                            <p>{t("home.hero.location")}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                {/* rasmmmmmmmmmmmmmmmmmmm */}
+                                <div className='md:col-span-7'>
+                                    <div
+                                        className='h-72 md:h-90 lg:h-100 w-full rounded-2xl bg-cover bg-center bg-no-repeat shadow-md'
+                                        style={{
+                                            backgroundImage: `url("${slide.image}")`,
+                                        }}
+                                    />
                                 </div>
                             </div>
+                        </SwiperSlide>
+                    ))}
+                </Swiper>
+                {/* Navigation + Pagination: chap ustun ostida */}
+                <div className='mt-4 md:mt-0 md:absolute md:bottom-8 md:left-11 z-20 px-2 sm:px-6 md:px-0'>
+                    <div className='flex items-center justify-between md:justify-start gap-6'>
+                        <button
+                            type='button'
+                            onClick={handlePrev}
+                            className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/30 dark:border-[#C5A66B] text-primary dark:text-white transition hover:bg-[#D6B16D] hover:border-[#D6B16D] hover:text-black cursor-pointer'
+                            aria-label='Previous slide'
+                        >
+                            <span className='text-2xl leading-none mb-0.5'>‹</span>
+                        </button>
+                        {/* Pagination nuqtalari */}
+                        <div className='museum-pagination flex items-center gap-2'>
+                            {slides.map((_, idx) => (
+                                <button
+                                    key={idx}
+                                    type='button'
+                                    onClick={() => swiperInstance?.slideToLoop(idx)}
+                                    aria-label={`Go to slide ${idx + 1}`}
+                                    className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                                        activeIndex === idx
+                                            ? "w-7 bg-[#D6B16D]"
+                                            : "w-2.5 bg-primary/30 dark:bg-white/35 hover:bg-[#D6B16D]/70"
+                                    }`}
+                                />
+                            ))}
                         </div>
-                    </SwiperSlide>
-                ))}
-            </Swiper>
-            <div className='mx-auto mt-5 flex w-full max-w-60 sm:max-w-80 items-center justify-center gap-5 sm:gap-8'>
-                <button
-                    type='button'
-                    className='museum-prev flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary dark:border-[#C5A66B] bg-inherit dark:bg-primary text-primary dark:text-white shadow-md transition duration-300  hover:bg-hLight dark:hover:bg-[#D6B16D] hover:shadow-lg '
-                    aria-label='Previous slide'
-                >
-                    <span className='text-5xl mb-2 font-medium'>‹</span>
-                </button>
-
-                <div className='museum-pagination  flex items-center justify-center gap-2'></div>
-                <button
-                    type='button'
-                    className='museum-next flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary dark:border-[#C5A66B] bg-inherit dark:bg-primary text-primary dark:text-white shadow-md transition duration-300  hover:bg-hLight dark:hover:bg-[#D6B16D] hover:shadow-lg'
-                    aria-label='Next slide'
-                >
-                    <span className='text-5xl mb-2 font-medium'>›</span>
-                </button>
+                        <button
+                            type='button'
+                            onClick={handleNext}
+                            className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/30 dark:border-[#C5A66B] text-primary dark:text-white transition hover:bg-[#D6B16D] hover:border-[#D6B16D] hover:text-black cursor-pointer'
+                            aria-label='Next slide'
+                        >
+                            <span className='text-2xl leading-none mb-0.5'>›</span>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     );
 };
-
 export default Hero;

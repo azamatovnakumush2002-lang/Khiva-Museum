@@ -40,9 +40,9 @@ const AdminLogin = () => {
     return (
         <div
             className='min-h-screen w-full flex items-center justify-center bg-cover bg-center relative p-4'
-            style={{
-                backgroundImage: `url('https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&q=80&w=1600')`,
-            }}
+            // style={{
+            //     backgroundImage: `url('https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&q=80&w=1600')`,
+            // }}
         >
             <div className='absolute inset-0 bg-black/60 backdrop-blur-[2px]'></div>
 
@@ -51,7 +51,6 @@ const AdminLogin = () => {
                     <div className='inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-500/40 mb-3'>
                         <img
                             src='/header/museum-logo.png'
-                            alt='Logo'
                             className='w-10 h-10 object-contain'
                         />
                     </div>

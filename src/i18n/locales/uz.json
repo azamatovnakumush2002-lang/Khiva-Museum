@@ -63,5 +63,18 @@
         "tickets": "Chipta olish",
         "details": "Batafsil",
         "openMap": "Xaritada ochish"
+    },
+    "adminPanel": {
+        "home": "Bosh menyu",
+        "tickets": "Chiptalar",
+        "news": "Yangiliklar",
+        "employees": "Xodimlar",
+        "users ticket": "Foydalanuvchi Chiptalari",
+        "gallery": "Galereya",
+        "announcements": "E`lonlar",
+        "collections": "Kolleksiyalar",
+        "users": "Foydalanuvchilar",
+        "admins": "Adminlar",
+        "contacts": "Kontaktlar"
     }
 }

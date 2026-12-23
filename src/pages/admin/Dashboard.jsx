@@ -11,12 +11,9 @@ const Dashboard = () => {
     });
     const [loading, setLoading] = useState(true);
 
-    // Statistik ma'lumotlarni API'dan olish (yoki vaqtincha mock ma'lumot)
     useEffect(() => {
         const fetchStats = async () => {
             try {
-                // Agar backend'da umumiy statistika uchun alohida endpoint bo'lmasa,
-                // har bir bo'limdagi ma'lumotlar uzunligini (.length) olishimiz mumkin
                 const [ticketsRes, galleryRes, newsRes] = await Promise.all([
                     $api.get("/api/tickets").catch(() => ({ data: [] })),
                     $api.get("/api/gallery").catch(() => ({ data: [] })),
@@ -60,9 +57,7 @@ const Dashboard = () => {
                 </p>
             </div>
 
-            {/* Statistika Kartochkalari (KPI Cards) */}
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6'>
-                {/* Chiptalar */}
                 <div className='bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between'>
                     <div>
                         <p className='text-sm font-medium text-slate-500'>

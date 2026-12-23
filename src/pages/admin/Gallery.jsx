@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import $api from "../../services/api";
+import Icons from "../../components/icons/Icons";
 
 const AdminGallery = () => {
     const [gallery, setGallery] = useState([]);
@@ -14,7 +15,7 @@ const AdminGallery = () => {
 
     const fetchGallery = async () => {
         try {
-            const response = await $api.get("/api/gallery");
+            const response = await $api.get("/api/admin/gallery");
             setGallery(response.data.data || response.data || []);
         } catch (error) {
             console.error("Xatolik yuz berdi:", error);
@@ -136,10 +137,9 @@ const AdminGallery = () => {
                             key={item.id}
                             className='relative bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col'
                         >
-                            <div className='h-40 overflow-hidden bg-slate-100'>
+                            <div className='h-40 sm:h-45 overflow-hidden bg-slate-100'>
                                 <img
                                     src={item.url}
-                                    alt='Gallery'
                                     className='w-full h-full object-cover'
                                 />
                             </div>
@@ -147,18 +147,7 @@ const AdminGallery = () => {
                                 onClick={() => handleDelete(item.id)}
                                 className='absolute top-2 right-2 text-white hover:text-red-800 text-sm font-medium transition-colors bg-black/40 p-1 rounded-full'
                             >
-                                <svg
-                                    xmlns='http://www.w3.org/2000/svg'
-                                    width='20'
-                                    height='20'
-                                    viewBox='0 0 20 20'
-                                >
-                                    <path d='M0 0h20v20H0z' fill='none' />
-                                    <path
-                                        fill='currentColor'
-                                        d='M8.5 4h3a1.5 1.5 0 0 0-3 0m-1 0a2.5 2.5 0 0 1 5 0h5a.5.5 0 0 1 0 1h-1.054l-1.194 10.344A3 3 0 0 1 12.272 18H7.728a3 3 0 0 1-2.98-2.656L3.554 5H2.5a.5.5 0 0 1 0-1zM5.741 15.23A2 2 0 0 0 7.728 17h4.544a2 2 0 0 0 1.987-1.77L15.439 5H4.561zM8.5 7.5A.5.5 0 0 1 9 8v6a.5.5 0 0 1-1 0V8a.5.5 0 0 1 .5-.5M12 8a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z'
-                                    />
-                                </svg>
+                                {Icons.basket}
                             </button>
                         </div>
                     ))

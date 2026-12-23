@@ -10,7 +10,7 @@ const NewsSection = () => {
 
     async function getNewsData() {
         try {
-            const response = await fetch("https://api.atr.uz/api/news");
+            const response = await fetch("https://api.avazbekdev.uz/api/news");
 
             const data = await response.json();
             console.log("malumotlar", data);
@@ -28,8 +28,8 @@ const NewsSection = () => {
 
     return (
         <>
-            <section className='bg-lightBG dark:bg-lightGR py-10'>
-                <div className='mx-auto max-w-300  px-5'>
+            <section className='bg-lightGR '>
+                <div className='mx-auto max-w-300 py-10 px-5'>
                     <div className='flex justify-between items-center'>
                         <h1 className='font-semibold text-3xl sm:text-5xl text-hLight dark:text-text uppercase'>
                             {t("header.news")}
@@ -44,7 +44,7 @@ const NewsSection = () => {
                             {Icons.right}
                         </Link>
                     </div>
-                    <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 my-7'>
+                    <div className='grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 my-7'>
                         {news?.map((item, i) => (
                             <Link
                                 to={""}
@@ -55,25 +55,28 @@ const NewsSection = () => {
                                     <div className='w-full h-full'>
                                         <img
                                             src={item.images[0]?.url}
-                                            className='h-60 md:h-80 w-full object-cover rounded-t-lg'
+                                            className='h-50 w-full object-cover rounded-t-lg'
                                         />
                                     </div>
-                                    <div className='relative px-3 h-40 md:h-50'>
+                                    <div className='relative px-3 h-30 md:h-35'>
                                         <div className='flex justify-between items-center py-2'>
                                             <div className='flex items-center gap-1'>
                                                 {Icons.day}
-                                                <p className='dark:text-[#d7bf93] text-[10px]  font-semibold md:text-sm text-hLight'>
-                                                    {item.createdAt}
+                                                <p className='dark:text-[#d7bf93] text-[10px] text-hLight'>
+                                                    {item.createdAt.slice(
+                                                        0,
+                                                        10,
+                                                    )}
                                                 </p>
                                             </div>
                                             <div className='flex items-center gap-1'>
                                                 {Icons.view}
-                                                <p className='dark:text-[#d7bf93] font-semibold text-[10px] md:text-sm text-hLight'>
+                                                <p className='dark:text-[#d7bf93] text-[10px] text-hLight'>
                                                     {item.views}
                                                 </p>
                                             </div>
                                         </div>
-                                        <p className='font-semibold text-sm md:text-base text-hLight dark:text-text pb-4 '>
+                                        <p className='leading-[120%] text-sm md:text-base text-hLight dark:text-text pb-4 uppercase line-clamp-1'>
                                             {item.title[currentLanguage]}
                                         </p>
 

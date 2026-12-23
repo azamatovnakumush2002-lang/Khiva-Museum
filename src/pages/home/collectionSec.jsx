@@ -10,7 +10,9 @@ const CollectionSection = () => {
 
     async function getCollectionData() {
         try {
-            const response = await fetch("https://api.atr.uz/api/collection");
+            const response = await fetch(
+                "https://api.avazbekdev.uz/api/collection",
+            );
 
             const data = await response.json();
             console.log("malumotlar", data);
@@ -28,7 +30,7 @@ const CollectionSection = () => {
     return (
         <>
             <section className='bg-lightBG dark:bg-lightGR '>
-                <div className='mx-auto max-w-300 py-16 px-5'>
+                <div className='mx-auto max-w-300 py-10 px-5'>
                     <div className='items-center text-center'>
                         <h1 className='font-semibold text-3xl sm:text-5xl text-hLight dark:text-text'>
                             {t("collection.title")}
@@ -42,7 +44,7 @@ const CollectionSection = () => {
                             .map((collection, i) => (
                                 <div
                                     key={i}
-                                    className='grid grid-cols-1 lg:grid-cols-3 gap-5 items-center my-10'
+                                    className='grid grid-cols-1 md:grid-cols-3 items-center gap-5 md:gap-10 my-10'
                                 >
                                     <div
                                         key={i}
@@ -50,14 +52,14 @@ const CollectionSection = () => {
                                     >
                                         <img
                                             src={collection.images[0].url}
-                                            className='rounded-lg w-full max-h-110 lg:w-80 lg:h-80 object-cover'
+                                            className='rounded-lg w-full h-70 lg:h-80 object-cover'
                                         />
                                     </div>
-                                    <div className='lg:col-span-2 text-center lg:text-left'>
+                                    <div className='md:col-span-2 text-center md:text-left'>
                                         <h1 className='font-bold text-2xl sm:text-4xl text-hLight dark:text-text'>
                                             {collection.title[currentLanguage]}
                                         </h1>
-                                        <p className='font-medium text-sm sm:text-base text-hLight dark:text-[#d7bf93] py-4 sm:py-7 border-b border-hLight dark:border-[#d7bf93]'>
+                                        <p className='font-medium text-sm sm:text-base text-hLight dark:text-[#d7bf93] py-4 border-b border-hLight dark:border-[#d7bf93]'>
                                             {
                                                 collection.description[
                                                     currentLanguage
@@ -66,7 +68,7 @@ const CollectionSection = () => {
                                         </p>
                                         <Link
                                             to={""}
-                                            className='mx-auto lg:mx-0 max-w-40 flex gap-1 items-center justify-center  py-2 px-5 border border-dashed hover:border-double border-hLight dark:border-[#d7bf93] rounded mt-10 transition-all duration-300 '
+                                            className='mx-auto md:mx-0 max-w-40 flex gap-1 items-center justify-center  py-1 px-3 border border-dashed hover:border-double border-hLight dark:border-[#d7bf93] rounded-full mt-5 transition-all duration-300 '
                                         >
                                             <span className='font-semibold text-hLight dark:text-[#d7bf93]'>
                                                 {t("buttons.details")}

@@ -163,7 +163,7 @@ export const OpenMap = () => {
     return (
         <Link
             to=''
-            className='py-3 px-5 font-medium text-white bg-hLight dark:bg-text rounded'
+            className='py-2 px-5 border-2 border-text text-text hover:bg-text hover:text-primary text-sm bg-primary rounded transition duration-500'
         >
             {t("buttons.openMap")}
         </Link>

@@ -6,7 +6,7 @@ const Loader = () => {
 
                 <img
                     src='/header/museum-logo.png'
-                    className='h-13 w-13 object-contain'
+                    className='h-20 w-20 object-contain'
                 />
             </div>
         </div>

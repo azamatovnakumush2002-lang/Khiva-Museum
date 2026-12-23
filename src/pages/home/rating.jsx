@@ -7,7 +7,7 @@ const RatingSection = () => {
 
     return (
         <section className='bg-lightBG dark:bg-lightGR mx-auto py-12 sm:py-16 transition-colors duration-300'>
-            <div className='mx-4 sm:mx-6 lg:mx-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 overflow-hidden rounded-3xl border border-text/30 dark:border-[#e8c77e]/20 bg-[#f0d6a0] dark:bg-[#1d5049] shadow-lg shadow-[#1d5049]/10 dark:shadow-black/20'>
+            <div className='mx-4 sm:mx-6 lg:mx-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 overflow-hidden rounded-3xl border border-text/30 dark:border-[#e8c77e]/70 bg-[#f0d6a0] dark:bg-lightGR shadow-lg shadow-[#1d5049]/10 dark:shadow-text/50'>
                 {Array.isArray(rates) &&
                     rates.map((item) => {
                         const matchingIcon = RateIcons.find(
@@ -25,11 +25,11 @@ const RatingSection = () => {
                                     )}
                                 </div>
 
-                                <h2 className='mt-5 min-h-14 flex items-center justify-center text-base sm:text-lg font-medium leading-relaxed text-[#49391f] dark:text-[#f5e9ce] transition-colors duration-300'>
+                                <h2 className='mt-5 min-h-14 flex items-center justify-center text-base sm:text-lg font-medium leading-relaxed text-[#e8c77e] transition-colors duration-300'>
                                     {item.title}
                                 </h2>
 
-                                <p className='mt-2 text-3xl sm:text-4xl font-bold tracking-wide text-[#98702d] dark:text-[#e8c77e]'>
+                                <p className='mt-2 text-3xl sm:text-4xl font-bold tracking-wide text-[#e8c77e]'>
                                     {item.rate}
                                 </p>
                             </div>

@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const $api = axios.create({
-    baseURL: "https://api.atr.uz",
+    baseURL: "https://api.avazbekdev.uz",
 });
 
 $api.interceptors.request.use((config) => {

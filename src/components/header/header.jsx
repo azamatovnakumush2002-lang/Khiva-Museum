@@ -149,7 +149,7 @@ const Header = () => {
                                     <div className='border-t border-hLight dark:border-text/70' />
 
                                     <Link
-                                        to=''
+                                        to='/employees'
                                         onClick={() => setAboutOpen(false)}
                                         className='block px-3 py-2 text-center text-sm text-hLight dark:text-text hover:bg-text/10'
                                     >
@@ -158,10 +158,10 @@ const Header = () => {
                                 </div>
                             )}
                         </div>
-                        <Link to='' className='nav-link uppercase'>
+                        <Link to='/collection' className='nav-link uppercase'>
                             {t("header.collection")}
                         </Link>
-                        <Link to='' className='nav-link uppercase'>
+                        <Link to='/gallery' className='nav-link uppercase'>
                             {t("header.gallery")}
                         </Link>
                         <div className='relative'>
@@ -192,7 +192,7 @@ const Header = () => {
                                     </Link>
                                     <div className='border-t border-hLight dark:border-text/70' />
                                     <Link
-                                        to=''
+                                        to='/announcement'
                                         onClick={() => setNewsOpen(false)}
                                         className='block px-3 py-2 text-center text-sm text-hLight dark:text-text hover:bg-text/10'
                                     >
